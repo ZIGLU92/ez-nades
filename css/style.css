@@ -14,9 +14,9 @@
   --font-titre: "Inter", sans-serif;
 
     /* Images remplaçables (accueil) : mêmes dimensions = remplacement sans autre changement */
-  --img-hero: url("../img/hero/hero.jpg");
-  --ratio-hero: 1280 / 360;
-  --img-lame-jour: url("../img/hero/fond-orange.jpg");
+  --img-hero: url("../img/hero/hero-home-page-desktop-v1.png");
+  --ratio-hero: 880 / 360;
+  --img-lame-jour: url("../img/hero/lame-nade-du-jour.png");
   --ratio-lame-jour: 1280 / 160;
   --img-lame-connexion: url("../img/hero/fond-orange.jpg");
   --ratio-connexion: 1280 / 380;
@@ -571,41 +571,23 @@ html { scroll-padding-top: 120px; }
 /* ---------- Accueil ---------- */
 .hero {
   position: relative;
-  container-type: inline-size;
-  width: 100%;
-  max-width: 1440px;
+  width: calc(100% - 80px);
+  max-width: 880px;
   margin: 64px auto 78px;
   aspect-ratio: var(--ratio-hero);
   background: var(--img-hero) center / cover no-repeat;
 }
-.hero__texte { position: absolute; left: 18.4%; top: 17%; }
-.hero__titre {
-  font-size: 4.7cqw;
-  font-style: italic;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #fff;
-}
-.hero__slogan {
-  margin: 3.6cqw 0 0 1.1cqw;
-  font-size: 1.4cqw;
-  font-weight: 600;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: #fff;
-}
-.hero__slogan span { color: var(--orange); }
 
-.accueil .nade-du-jour {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
+.lame-jour {
+  position: relative;
+  display: block;
   aspect-ratio: var(--ratio-lame-jour);
   background: var(--img-lame-jour) center / cover no-repeat;
-  background-color: var(--orange);
+  background-color: var(--noir);
+  transition: filter 0.2s;
 }
-.accueil .nade-du-jour h2 { font-size: min(6vw, 86px); line-height: 1; }
+.lame-jour:hover { filter: brightness(1.1); }
+.lame-jour:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
 
 /* Progression du haut de page */
 .progression {
@@ -836,17 +818,13 @@ a.carte:hover { transform: translateY(-4px); }
   /* Accueil */
 
   /* Accueil */
-  :root {
-    --img-hero: url("../img/hero/hero-mobile.jpg");
+    :root {
+    --img-hero: url("../img/hero/hero-home-page-mobile-v1.png");
     --ratio-hero: 350 / 190;
     --ratio-connexion: 352 / 274;
   }
-  .hero { width: calc(100% - 44px); margin: 35px auto 25px; }
-  .hero__texte { left: 6%; top: 17%; }
-  .hero__titre { font-size: 8.9cqw; }
-  .hero__slogan { margin: 8.9cqw 0 0 -0.9cqw; font-size: 3.3cqw; line-height: 1.35; }
-
-  .accueil .nade-du-jour { display: none; }
+  .hero { width: calc(100% - 44px); max-width: 440px; margin: 35px auto 25px; }
+  .lame-jour { display: none; }
 
   .progression { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 16px; width: calc(100% - 56px); margin-top: 25px; }
   .progression-globale { flex: none; padding: 14px 20px; }
