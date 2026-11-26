@@ -28,42 +28,47 @@
       </div>
   </header>
 
-  <main>
-    <section class="map-hero">
+    <main>
+    <section class="map-hero map-hero--selection">
+      <a href="index.html" class="map-hero__retour">
+        <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M40 6H1M7 1L1 6L7 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Revenir à la page d'accueil</span>
+      </a>
+
       <h1 class="map-hero__titre">Mirage</h1>
+
+      <section class="bloc-niveau" data-progression="mirage" data-total="3">
+        <h2 class="bloc-niveau__titre">Niveau 1</h2>
+
+        <div class="bloc-niveau__progression">
+          <div class="barre barre--niveau">
+            <div class="barre__remplie" style="width: 0%"></div>
+          </div>
+          <span class="barre__pourcent">0%</span>
+        </div>
+
+        <ul class="bloc-niveau__liste">
+          <li>
+            <label class="option">
+              <input type="checkbox" class="case" disabled data-nade="mirage-site-a-stairs">
+              <span>Stairs</span>
+            </label>
+          </li>
+          <li>
+            <label class="option">
+              <input type="checkbox" class="case" disabled data-nade="mirage-mid-window">
+              <span>Window</span>
+            </label>
+          </li>
+          <li>
+            <label class="option">
+              <input type="checkbox" class="case" disabled data-nade="mirage-site-b-market">
+              <span>Market</span>
+            </label>
+          </li>
+        </ul>
+      </section>
     </section>
-
-    <section class="bloc-niveau" data-progression="mirage" data-total="3">
-  <h2 class="bloc-niveau__titre">Niveau 1</h2>
-
-  <div class="bloc-niveau__progression">
-    <div class="barre barre--niveau">
-      <div class="barre__remplie" style="width: 0%"></div>
-    </div>
-    <span class="barre__pourcent">0%</span>
-  </div>
-
-  <ul class="bloc-niveau__liste">
-    <li>
-      <label class="option">
-        <input type="checkbox" class="case" disabled data-nade="mirage-site-a-stairs">
-        <span>Stairs</span>
-      </label>
-    </li>
-    <li>
-      <label class="option">
-        <input type="checkbox" class="case" disabled data-nade="mirage-mid-window">
-        <span>Window</span>
-      </label>
-    </li>
-    <li>
-      <label class="option">
-        <input type="checkbox" class="case" disabled data-nade="mirage-site-b-market">
-        <span>Market</span>
-      </label>
-    </li>
-  </ul>
-</section>
 
 <div class="selection">
 

@@ -124,45 +124,51 @@ html { scroll-padding-top: 120px; }
   text-shadow: 6px 6px 0 var(--brun);
 }
 
-.niveau { text-align: center; margin: 32px 0; }
-.niveau__select {
-  padding: 14px 32px;
-  background: var(--gris-header);
-  color: var(--creme);
-  border: 2px solid var(--orange);
-  border-radius: 8px;
-  font-family: var(--font-texte);
-  font-size: 20px;
-  font-weight: 700;
-  text-transform: uppercase;
-  cursor: pointer;
+/* ---------- Page sélection : bannière avec bloc Niveau ---------- */
+.map-hero--selection {
+  position: relative;
+  justify-content: space-between;
+  gap: 0;
+  margin: 75px auto 63px;
+  padding: 0 clamp(24px, 6.9vw, 88px) 0 clamp(0px, 1.4vw, 18px);
+}
+.map-hero--selection .map-hero__titre {
+  flex: none;
+  margin: 0 auto;
+  font-size: clamp(44px, 6.9vw, 88px);
+}
+.map-hero--selection .bloc-niveau {
+  flex: 0 1 428px;
+  width: auto;
+  margin: 0;
 }
 
-.filtres {
+.map-hero__retour {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: flex;
   align-items: center;
-  gap: 48px;
-  padding: 24px 56px;
-  background: var(--gris-header);
-}
-.filtres__titre {
-  font-size: 22px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-.filtres__select {
-  background: transparent;
+  gap: 36px;
+  height: 53px;
+  padding: 0 17px 0 28px;
+  background: rgba(46, 46, 46, 0.8);
+  border-radius: 0 0 12px 0;
   color: var(--creme);
-  border: none;
-  font-family: var(--font-texte);
-  font-size: 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
 }
+.map-hero__retour svg { flex: none; width: 32px; height: 10px; }
+.map-hero__retour:hover { filter: brightness(1.2); }
+.map-hero__retour:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 
 .smokes {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
   padding: 42px 40px 80px;
 }
@@ -584,9 +590,7 @@ html { scroll-padding-top: 120px; }
   aspect-ratio: var(--ratio-lame-jour);
   background: var(--img-lame-jour) center / cover no-repeat;
   background-color: var(--noir);
-  transition: filter 0.2s;
 }
-.lame-jour:hover { filter: brightness(1.1); }
 .lame-jour:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
 
 /* Progression du haut de page */
@@ -779,10 +783,29 @@ a.carte:hover { transform: translateY(-4px); }
   .login__bouton--steam .login__icone { width: 32px; height: 32px; }
 }
 
+/* ---------- Desktop : vignettes de la page Sélection ---------- */
+@media (min-width: 961px) {
+  .smokes {
+    --largeur-vignette: clamp(170px, 16.7vw, 260px);
+    gap: 0;
+    padding: 42px 22px 80px;
+  }
+  .smokes .smoke-carte__image {
+    width: var(--largeur-vignette);
+    aspect-ratio: 214 / 276;
+    border-radius: 4px;
+  }
+  .smokes .smoke-carte__badge {
+    justify-content: center;
+    width: var(--largeur-vignette);
+    height: 56px;
+    padding: 0 16px;
+  }
+}
+
 /* ---------- Mobile et tablette ---------- */
 @media (max-width: 960px) {
 
-  /* Header */
   /* Header */
   .header {
     top: 10px;
@@ -814,8 +837,6 @@ a.carte:hover { transform: translateY(-4px); }
   }
   .header.menu-ouvert .header__nav { display: flex; }
   .header__nav a { padding: 18px 24px; font-size: 16px; }
-
-  /* Accueil */
 
   /* Accueil */
     :root {
@@ -875,16 +896,44 @@ a.carte:hover { transform: translateY(-4px); }
     text-shadow: 2px 2px 0 var(--brun);
   }
 
+  /* ----- Sélection : bannière ----- */
+  .map-hero--selection {
+    width: 100%;
+    min-height: 326px;
+    margin: 45px 0 29px;
+    padding: 0 20px 29px;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 17px;
+  }
+  .map-hero--selection .map-hero__titre { font-size: clamp(48px, 17.9vw, 88px); }
+  .map-hero--selection .bloc-niveau {
+    flex: none;
+    width: 100%;
+    max-width: 428px;
+    padding: 17px 28px;
+  }
+
+  .map-hero__retour {
+    height: 46px;
+    gap: 20px;
+    padding: 0 20px 0 16px;
+    border-radius: 0 0 12px 0;
+    font-size: 12px;
+  }
+  .map-hero__retour svg { width: 30px; height: 9px; }
+
   /* ----- Sélection : les cartes en une colonne ----- */
-  .smokes { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 32px 20px 40px; }
+  .smokes { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 45px 51px 48px; }
   .smokes .smoke-carte {
-    padding-bottom: 32px;
-    margin-bottom: 32px;
+    padding-bottom: 30px;
+    margin-bottom: 54px;
     border-bottom: 2px solid var(--creme);
   }
-  .smokes .smoke-carte__image { width: min(100%, 280px); border-radius: 28px; }
-  .smokes .smoke-carte__nom { margin-top: 20px; font-size: 22px; }
-  .smokes .smoke-carte__badge { margin-top: 16px; padding: 6px 20px; font-size: 16px; }
+  .smokes .smoke-carte:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+  .smokes .smoke-carte__image { width: min(100%, 261px); aspect-ratio: 261 / 345; border-radius: 28px; }
+  .smokes .smoke-carte__nom { margin-top: 20px; font-size: 24px; text-align: center; }
+  .smokes .smoke-carte__badge { margin-top: 20px; padding: 6px 20px; border-width: 2px; border-radius: 8px; font-size: 16px; }
   .smokes .smoke-carte__picto { height: 28px; }
 
   /* ----- Apprendre ----- */
@@ -909,7 +958,6 @@ a.carte:hover { transform: translateY(-4px); }
   .champ--message { min-height: 180px; }
 
     /* ----- Sélection : bloc Niveau et filtres ----- */
-  .bloc-niveau { margin: 24px auto; padding: 24px 22px; }
   .bloc-niveau__titre { font-size: 22px; }
   .bloc-niveau__liste { gap: 10px 20px; }
   .bloc-niveau .option { font-size: 13px; }
