@@ -316,7 +316,7 @@ html { scroll-padding-top: 120px; }
 
 
 /* ---------- Pages Connexion et Contact ---------- */
-.header--sans-actions { justify-content: center; gap: 94px; }
+
 
 .page-carte {
   display: flex;
@@ -762,6 +762,12 @@ a.carte:hover { transform: translateY(-4px); }
 /* ---------- Desktop : pages Connexion et Contact plus compactes ---------- */
 @media (min-width: 961px) {
   .page-carte { padding: 47px 20px 60px; }
+
+  /* Header de la page Connexion : logo à gauche, menu centré dans le reste de la barre */
+  .header--sans-actions .header__nav {
+    flex: 1;
+    justify-content: center;
+  }
 
   /* Contact */
   .contact { max-width: 743px; padding: 35px 100px 38px; }
